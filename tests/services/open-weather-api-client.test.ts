@@ -152,6 +152,20 @@ describe('openWeatherApiClient', () => {
       expect(result.daily.length).toBeGreaterThan(0)
     })
 
+    it('should accept a response without current visibility', async () => {
+      // given
+      const mockData = getWeatherScenario('clearSunnyDay')
+      const { visibility, ...current } = mockData.current
+      const dataWithoutVisibility = { ...mockData, current }
+      OpenWeatherMapMock.mockSuccess(dataWithoutVisibility)
+
+      // when
+      const result = await apiClient.fetchWeatherData()
+
+      // then
+      expect(result).toEqual(dataWithoutVisibility)
+    })
+
     it('should handle different weather scenarios', async () => {
       const scenarios = [
         'clearSunnyDay',
